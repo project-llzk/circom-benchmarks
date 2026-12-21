@@ -46,7 +46,7 @@ Explicit source-root, metadata-file, and output-directory paths are relative to
 the caller's working directory. Metadata entry paths, scan scopes, exclusion
 patterns, and relative include directories are relative to the source root.
 
-## Run benchmarks
+## Run Benchmarks
 
 ```bash
 python3 scripts/circom_to_llzk_eval.py \
@@ -61,10 +61,17 @@ Concrete mode is the default; add `--no-concrete` for templated mode. `--timeout
 sets the limit per circuit. Add `-l DIR` or `--include-dir DIR` repeatedly for
 additional compiler include directories.
 
-For external checkouts, generate metadata and run each suite:
+## External Sources
+
+The scripts also support benchmarking circom sources outside of the current
+repository. Their behavior has been tested with https://github.com/iden3/circomlib
+and https://github.com/costa-group/circom_tests and may work on others with a
+similar directory organization. For external repos, clone locally and then generate
+metadata and run each suite:
 
 ```bash
-python3 scripts/benchmark_detector.py --benchmark-dir ../circomlib
+python3 scripts/benchmark_detector.py \
+  --benchmark-dir ../circomlib
 
 python3 scripts/circom_to_llzk_eval.py \
   --benchmark-dir ../circomlib \
